@@ -12,12 +12,18 @@ public class Usuario extends Persona {
 
     @Override
     public String getIdentificacion() {
-        return "Usuario Registrado: " + idUsuario;
+        return "Usuario registrado: " + idUsuario;
     }
 
     public boolean iniciarSesion(String correo, String contrasena) {
         return this.correo.equals(correo) && this.contrasena.equals(contrasena);
     }
 
-    public String getIdUsuario() { return idUsuario; }
+    public String getIdUsuario() {
+        return idUsuario;
+    }
+
+    public String getContrasena() {
+        return contrasena;
+    }
 }

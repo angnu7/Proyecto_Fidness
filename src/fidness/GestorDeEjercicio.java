@@ -1,37 +1,31 @@
 package fidness;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class GestorDeEjercicio {
-    private List<Ejercicio> catalogoEjercicios;
+    private final ClienteFidnessSocket cliente;
 
-    public GestorDeEjercicio() {
-        catalogoEjercicios = new ArrayList<>();
-        cargarDatosPrueba();
-    }
-
-    public void agregarAlCatalogo(Ejercicio ejercicio) {
-        catalogoEjercicios.add(ejercicio);
-    }
-
-    public List<Ejercicio> buscarPorCategoria(String categoria) {
-        List<Ejercicio> filtrados = new ArrayList<>();
-        for (Ejercicio ej : catalogoEjercicios) {
-            if (ej.getCategoria().equalsIgnoreCase(categoria)) {
-                filtrados.add(ej);
-            }
-        }
-        return filtrados;
+    public GestorDeEjercicio(ClienteFidnessSocket cliente) {
+        this.cliente = cliente;
     }
 
     public List<Ejercicio> obtenerTodos() {
-        return catalogoEjercicios;
+        try {
+            return cliente.obtenerCatalogo("Todos");
+        } catch (IOException e) {
+            System.err.println("Error al obtener catálogo: " + e.getMessage());
+            return new ArrayList<>();
+        }
     }
 
-    private void cargarDatosPrueba() {
-        agregarAlCatalogo(new Ejercicio("1", "Sentadilla", "Pierna", "Ejercicio de fuerza", "Mantener la espalda recta, bajar controladamente hasta 90 grados y subir..."));
-        agregarAlCatalogo(new Ejercicio("2", "Prensa", "Pierna", "Máquina de piernas", "Empujar el peso con las piernas sin bloquear las rodillas."));
-        agregarAlCatalogo(new Ejercicio("3", "Curl de Bíceps", "Brazo", "Ejercicio de aislamiento", "Flexionar los codos levantando el peso hacia los hombros."));
+    public List<Ejercicio> buscarPorCategoria(String categoria) {
+        try {
+            return cliente.obtenerCatalogo(categoria);
+        } catch (IOException e) {
+            System.err.println("Error al filtrar catálogo: " + e.getMessage());
+            return new ArrayList<>();
+        }
     }
 }

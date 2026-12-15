@@ -13,11 +13,17 @@ public class Rutina {
     public Rutina(String idRutina, String nombreRutina) {
         this.idRutina = idRutina;
         this.nombreRutina = nombreRutina;
-        this.listaEjercicios = new ArrayList<>(); 
+        this.listaEjercicios = new ArrayList<>();
+    }
+
+    public void setEjercicios(List<Ejercicio> ejercicios) {
+        this.listaEjercicios = (ejercicios != null) ? new ArrayList<>(ejercicios) : new ArrayList<>();
     }
 
     public void agregarEjercicio(Ejercicio ejercicio) {
-        listaEjercicios.add(ejercicio);
+        if (ejercicio != null && !listaEjercicios.contains(ejercicio)) {
+            listaEjercicios.add(ejercicio);
+        }
     }
 
     public void eliminarEjercicio(Ejercicio ejercicio) {
@@ -28,16 +34,20 @@ public class Rutina {
         return listaEjercicios;
     }
 
+    public String getIdRutina() {
+        return idRutina;
+    }
+
     public String getNombreRutina() {
         return nombreRutina;
     }
-    
+
     public void exportarRutina(String nombreArchivo) throws Exception {
         if (listaEjercicios.isEmpty()) {
             throw new Exception("La rutina no tiene ejercicios para exportar.");
         }
-        
-        try (FileWriter writer = new FileWriter(nombreArchivo + ".txt")) {
+
+        try (FileWriter writer = new FileWriter(nombreArchivo + ".pdf")) {
             writer.write("Rutina: " + nombreRutina + "\n\n");
             for (Ejercicio ej : listaEjercicios) {
                 writer.write("- " + ej.getNombre() + " (" + ej.getCategoria() + ")\n");
